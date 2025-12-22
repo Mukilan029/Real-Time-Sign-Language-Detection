@@ -1,0 +1,13 @@
+# Ignore the dataset folder (Too big for GitHub)
+asl_alphabet_train/
+asl_alphabet_test/
+
+# Ignore python cache files
+__pycache__/
+
+# Ignore zip files if you have them
+*.zip
+
+# Ignore the virtual environment (if you made one)
+venv/
+env/
