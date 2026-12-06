@@ -1,4 +1,8 @@
-# Fingerspelling · Live letter recognition
+![Fingerspelling — Live letter recognition](./cover.svg)
+
+**[Camera app](3_app.py) · [Classifier](2_train_model.py) · [Local setup](#run-locally)**
+
+---
 
 A webcam demo for individual ASL hand shapes. MediaPipe locates one hand, then a classifier estimates a letter from its landmarks. The app processes one frame at a time, so it cannot translate sentences or reliably capture letters that depend on motion.
 
