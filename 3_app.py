@@ -28,6 +28,7 @@ while True:
     
     # Prepare frame
     frame = cv2.flip(frame, 1) # Mirror
+    label = "Show one hand"
     H, W, _ = frame.shape
     rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     
@@ -65,15 +66,15 @@ while True:
                 x2 = int(max(x_) * W) + 10
                 y2 = int(max(y_) * H) + 10
 
-                cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 0, 0), 4)
-                cv2.putText(frame, predicted_character, (x1, y1 - 10), 
-                            cv2.FONT_HERSHEY_SIMPLEX, 1.3, (0, 0, 0), 3, cv2.LINE_AA)
-                cv2.putText(frame, predicted_character, (x1, y1 - 10), 
-                            cv2.FONT_HERSHEY_SIMPLEX, 1.3, (255, 255, 255), 2, cv2.LINE_AA)
-            except Exception as e:
-                pass # Skip if hand is weirdly positioned
+                label = "Letter   /   " + str(predicted_character)
+                cv2.rectangle(frame, (x1, y1), (x2, y2), (109, 228, 239), 2)
+            except (ValueError, IndexError):
+                label = "Move your hand into view"
 
-    cv2.imshow('Sign Language Detector', frame)
+    bar = np.full((62, W, 3), (53, 38, 26), dtype=np.uint8)
+    cv2.putText(bar, label, (16, 39), 0, min(.7, W/760), (132, 233, 255), 2, cv2.LINE_AA)
+    cv2.putText(bar, "Q  EXIT", (W-80, 37), 0, .46, (240, 240, 240), 1, cv2.LINE_AA)
+    cv2.imshow('Fingerspelling | Live letters', np.vstack((frame, bar)))
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break
 
