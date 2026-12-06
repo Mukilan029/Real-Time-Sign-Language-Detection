@@ -1,10 +1,8 @@
 ![Fingerspelling — Live letter recognition](./cover.svg)
 
-**[Camera app](3_app.py) · [Classifier](2_train_model.py) · [Local setup](#run-locally)**
+Hold a single letter steady in front of the camera. The outline shows which hand the tracker picked up. The strip below the video shows the classifier’s best guess.
 
----
-
-A webcam demo for individual ASL hand shapes. MediaPipe locates one hand, then a classifier estimates a letter from its landmarks. The app processes one frame at a time, so it cannot translate sentences or reliably capture letters that depend on motion.
+**Why some letters are harder.** ASL letters such as J and Z depend on movement. This demo sees one frame at a time, so it misses the path a finger traces. It handles individual hand shapes and cannot translate sentences.
 
 ## Run locally
 
@@ -15,7 +13,7 @@ python -m pip install -r requirements.txt
 python 3_app.py
 ```
 
-Keep your full hand in frame against a plain background. The outline shows the detected hand and the label shows the predicted character. Press **Q** to close the camera.
+Keep your full hand in frame against a plain background. Press **Q** to close the camera.
 
 > The app loads `model.p` with Python pickle. Only load files from a source you trust.
 
